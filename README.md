@@ -1,14 +1,23 @@
 # Horizon
 
-## [⬇ 安卓手机下载 Horizon.apk](https://github.com/luffyzfy/open_horizon/releases/download/v1.3.1/Horizon.apk)
+## [⬇ 安卓手机下载 Horizon.apk](https://github.com/luffyzfy/open_horizon/releases/download/v1.3.2/Horizon.apk)
 
-**1.3.1 发布签名版 · 992 MB · ARM64 · Android 9 及以上**
+**1.3.2 氮气更新 · 992 MB · ARM64 · Android 9 及以上**
 
-点击上面的链接直接下载安装包。下载完成后在手机的「下载」文件夹打开 `Horizon.apk`。请确认安装界面显示 **1.3.1**。地图和音乐已内置，无需另装数据包或证书。
+点击上面的链接直接下载安装包。下载完成后在手机的「下载」文件夹打开 `Horizon.apk`。请确认安装界面显示 **1.3.2**。地图和音乐已内置，无需另装数据包或证书。
 
-新版与 1.2、1.3 可以共存，存档独立。手机如果提示无法识别备案信息，请参阅[安装说明与证书核验](Android/游玩与实测.md#安装与证书)。
+**已装 1.3.1 可以直接覆盖更新，无需卸载。** 1.2、1.3 的调试版仍可独立保留，存档分开。手机如果提示无法识别备案信息，请参阅[安装说明与证书核验](Android/游玩与实测.md#安装与证书)。
 
-[下载完整 UE 工程（ZIP，1.25 GB）](https://github.com/luffyzfy/open_horizon/releases/download/v1.3.1/Horizon-1.3.1-UE.zip) · [SHA-256 校验清单](https://github.com/luffyzfy/open_horizon/releases/download/v1.3.1/SHA256SUMS.txt) · [版本说明](https://github.com/luffyzfy/open_horizon/releases/tag/v1.3.1)
+[下载完整 UE 工程（ZIP，约 1.27 GB）](https://github.com/luffyzfy/open_horizon/releases/download/v1.3.2/Horizon-1.3.2-UE.zip) · [SHA-256 校验清单](https://github.com/luffyzfy/open_horizon/releases/download/v1.3.2/SHA256SUMS.txt) · [版本说明](https://github.com/luffyzfy/open_horizon/releases/tag/v1.3.2)
+
+## 氮气怎么蓄
+
+按住**油门**，前进到 8 km/h 就开始充能。沿路平稳行驶 2 秒后有加成，漂移更快。两辆车从南门直行约 6 秒就能蓄满。停车、刹车和碰撞不会扣掉已经蓄到的氮气。
+
+- **加速**时按住「氮气」，松手停止消耗。耗尽后如果还按着，车辆继续充能，松开再按即可重新加速。
+- **飞行**仅限 Roadster。看到绿色的 100% 后点「飞行」，一次消耗整槽。
+
+[查看实测记录](Android/游玩与实测.md#实测记录)
 
 ## 驾驶与操控
 
@@ -22,7 +31,7 @@
 
 ## 打开完整 UE 工程
 
-下载 [Horizon-1.3.1-UE.zip](https://github.com/luffyzfy/open_horizon/releases/download/v1.3.1/Horizon-1.3.1-UE.zip) 并解压。进入 `Horizon` 目录，使用 UE 5.9 打开 `South.uproject`。按提示编译 C++ 模块后点击播放。项目从引擎 Entry 关卡启动，校园和车辆在运行时装载。完整包已经包含 130 个资源文件，无需重新导出地图或车辆。
+下载 [Horizon-1.3.2-UE.zip](https://github.com/luffyzfy/open_horizon/releases/download/v1.3.2/Horizon-1.3.2-UE.zip) 并解压。进入 `Horizon` 目录，使用 UE 5.9 打开 `South.uproject`。按提示编译 C++ 模块后点击播放。项目从引擎 Entry 关卡启动，校园和车辆在运行时装载。完整包已经包含 130 个资源文件，无需重新导出地图或车辆。
 
 发布版应用标识为 `cn.southcircuit.horizon`。若使用 Git 克隆，仓库里包含源码、配置、材质、测试和资源清单。大型几何与音频在同版本的完整工程包内。安装 Python 3.11 以上版本，在仓库根目录运行下列命令即可补齐资源。使用 `--download` 时需先登录有仓库访问权限的 GitHub CLI。
 
@@ -33,7 +42,7 @@ python Tools/project_content.py --download
 已有完整工程包时，可以指定本地文件。无参数执行只校验，不下载。
 
 ```powershell
-python Tools/project_content.py --archive ..\Horizon-1.3.1-UE.zip
+python Tools/project_content.py --archive ..\Horizon-1.3.2-UE.zip
 python Tools/project_content.py
 ```
 

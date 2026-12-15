@@ -1,0 +1,65 @@
+NITRO car=0 Hz=30 time=5.700 charge=100.0 speed=146.2
+RULE GasOnlyFull0At30 PASS
+RULE NitroCapped PASS
+NITRO car=0 Hz=60 time=5.683 charge=100.0 speed=146.0
+RULE GasOnlyFull0At60 PASS
+RULE NitroCapped PASS
+NITRO car=0 Hz=120 time=5.675 charge=100.0 speed=145.9
+RULE GasOnlyFull0At120 PASS
+RULE NitroCapped PASS
+NITRO car=1 Hz=30 time=5.767 charge=100.0 speed=120.2
+RULE GasOnlyFull1At30 PASS
+RULE NitroCapped PASS
+NITRO car=1 Hz=60 time=5.750 charge=100.0 speed=120.0
+RULE GasOnlyFull1At60 PASS
+RULE NitroCapped PASS
+NITRO car=1 Hz=120 time=5.742 charge=100.0 speed=119.9
+RULE GasOnlyFull1At120 PASS
+RULE NitroCapped PASS
+RULE NoIdleCharge PASS
+RULE NoReverseCharge PASS
+RULE EmptyButtonDoesNotDrainRefill PASS
+RULE ReleaseAndPressBoost PASS
+RULE RefillAfterDepletion PASS
+RULE ImmediateCharge PASS
+RULE StopKeepsNitro PASS
+RULE CollisionPauseKeepsNitro PASS
+RULE SteadyDrivingBonus PASS
+RULE BrakeDriftCharge PASS
+RULE NitroAcceleration PASS
+RULE GlideLanding PASS
+RULE RollLanding PASS
+RULE FullDragRace PASS
+SOUTH finish time=10.1583 gate=5
+RULE OrderedGates0 PASS
+RULE OrderedGates1 PASS
+RULE OrderedGates2 PASS
+RULE OrderedGates3 PASS
+RULE OrderedGates4 PASS
+RULE OrderedGates5 PASS
+RULE OrderedGates6 PASS
+RULE OrderedGates7 PASS
+RULE GPS0 PASS
+RULE GPS1 PASS
+RULE GPS2 PASS
+RULE GPS3 PASS
+RULE GPS4 PASS
+RULE GPS5 PASS
+RULE GPS6 PASS
+RULE GPS7 PASS
+SOUTH active drift 1 7.7 N2
+RULE VisualDrift PASS
+
+Android 14 x86_64, 1600x720, v1.3.2, Tools/nitrotest.py
+flightempty gauge 0/238 pixels
+flight3 gauge 110/238 pixels
+flight6 gauge 238/238 pixels
+flight9 gauge 238/238 pixels
+flightactive gauge 0/238 pixels
+PASS flight from an empty tank
+boostempty gauge 0/238 pixels
+boost3 gauge 108/238 pixels
+boost6 gauge 238/238 pixels
+boost9 gauge 238/238 pixels
+boostactive gauge 180/238 pixels
+PASS boost from an empty tank

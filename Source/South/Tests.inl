@@ -312,22 +312,84 @@ void FDrive::runTests()
             UE_LOG(LogTemp, Display, TEXT("RULE %s %s"), name, ok ? TEXT("PASS") : TEXT("FAIL"));
         };
         choice = 0;
+        // Start from the real south gate with an empty tank and only the gas pedal.
+        for (int model = 0; model < 2; ++model)
+        {
+            car = model;
+            for (int hz : {30, 60, 120})
+            {
+                go(false);
+                throttle = 1;
+                int ticks = 0;
+                const int substeps = 120 / hz;
+                while (!s.nitroFull() && ticks < 8 * hz)
+                {
+                    for (int k = 0; k < substeps; ++k)
+                        physics(1. / (hz * substeps));
+                    ++ticks;
+                }
+                UE_LOG(LogTemp, Display, TEXT("NITRO car=%d Hz=%d time=%.3f charge=%.1f speed=%.1f"),
+                       model, hz, double(ticks) / hz, s.n2, s.speed * 3.6);
+                expect(s.nitroFull() && s.n2 == 100 && ticks > 5 * hz && ticks < 6 * hz,
+                       *FString::Printf(TEXT("GasOnlyFull%dAt%d"), model, hz));
+                for (int i = 0; i < 30; ++i)
+                    physics(1. / 120);
+                expect(s.n2 == 100, TEXT("NitroCapped"));
+            }
+        }
+        car = 0;
+        go(false);
+        throttle = 0;
+        for (int i = 0; i < 180; ++i)
+            physics(1. / 120);
+        expect(s.n2 == 0, TEXT("NoIdleCharge"));
+        s.speed = -5;
+        for (int i = 0; i < 60; ++i)
+            physics(1. / 120);
+        expect(s.n2 == 0, TEXT("NoReverseCharge"));
+        go(false);
+        nos = true;
+        throttle = 1;
+        for (int i = 0; i < 120; ++i)
+            physics(1. / 120);
+        expect(!s.boost && s.n2 > 8 && s.waitForBoostRelease, TEXT("EmptyButtonDoesNotDrainRefill"));
+        nos = false;
+        physics(1. / 120);
+        nos = true;
+        physics(1. / 120);
+        expect(s.boost, TEXT("ReleaseAndPressBoost"));
+        for (int i = 0; i < 150; ++i)
+            physics(1. / 120);
+        expect(!s.boost && s.waitForBoostRelease && s.n2 > 4, TEXT("RefillAfterDepletion"));
+        nos = false;
         go(false);
         s.speed = 11;
         throttle = .065;
-        for (int i = 0; i < 1180; i++)
-            physics(1. / 120);
-        expect(s.n2 == 0 && s.clean > 9.7, TEXT("NoNitroBefore10"));
         for (int i = 0; i < 120; i++)
             physics(1. / 120);
-        expect(s.n2 > 6, TEXT("TenSecondCharge"));
+        expect(s.n2 > 14.9 && s.n2 < 15.1, TEXT("ImmediateCharge"));
+        const double savedNitro = s.n2;
+        s.speed = 0;
+        throttle = 0;
+        for (int i = 0; i < 120; ++i)
+            physics(1. / 120);
+        expect(s.n2 == savedNitro && s.clean == 0, TEXT("StopKeepsNitro"));
+        hit = .5;
+        s.speed = 11;
+        physics(1. / 120);
+        expect(s.n2 == savedNitro, TEXT("CollisionPauseKeepsNitro"));
+        hit = 0;
+        throttle = .065;
+        for (int i = 0; i < 360; i++)
+            physics(1. / 120);
+        expect(s.n2 > savedNitro + 49.9 && s.n2 < savedNitro + 50.1, TEXT("SteadyDrivingBonus"));
         double last = s.n2;
         throttle = .7;
         turn = 1;
         brake = .3;
         for (int i = 0; i < 53; i++)
             physics(1. / 120);
-        expect(s.n2 > last + 3 && s.drifting, TEXT("BrakeDriftCharge"));
+        expect(s.n2 > last + 9 && s.drifting, TEXT("BrakeDriftCharge"));
         s = RunState();
         s.speed = 20;
         s.n2 = 100;
@@ -337,7 +399,7 @@ void FDrive::runTests()
         nos = true;
         for (int i = 0; i < 120; i++)
             physics(1. / 120);
-        expect(s.n2 < 77 && s.speed > 33, TEXT("NitroAcceleration"));
+        expect(s.n2 > 75.9 && s.n2 < 76.1 && s.speed > 33, TEXT("NitroAcceleration"));
         nos = false;
         for (int j = 1; j <= 2; j++)
         {
@@ -351,7 +413,7 @@ void FDrive::runTests()
                 physics(1. / 120);
                 top = FMath::Max(top, s.air);
             }
-            expect(top > 10 && s.air < .003 && s.flight == 0, j == 1 ? TEXT("GlideLanding") : TEXT("RollLanding"));
+            expect(top > 10 && s.air < .003 && s.flight == 0 && s.n2 < 3, j == 1 ? TEXT("GlideLanding") : TEXT("RollLanding"));
         }
         choice = 0;
         go(true);

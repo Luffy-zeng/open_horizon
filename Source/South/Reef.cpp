@@ -156,7 +156,19 @@ struct RunState
     double yaw = .028, course = .028, speed = 0, steer = 0, spin = 0, n2 = 0, clean = 0, air = 0, flight = 0,
            elapsed = 0, slide = 0, skill = 0, chain = 0, bank = 0;
     int gate = 1, gear = 1, variant = 0;
-    bool drifting = false, boost = false;
+    bool drifting = false, boost = false, waitForBoostRelease = false, charging = false;
+    static constexpr double SteadySeconds = 2.;
+    bool nitroFull() const { return n2 >= 100.; }
+    const TCHAR* nitroHint(bool keyboardFlight) const
+    {
+        if (flight > 0) return TEXT("飞行中");
+        if (boost) return TEXT("氮气加速");
+        if (waitForBoostRelease) return TEXT("松开再按");
+        if (nitroFull()) return keyboardFlight ? TEXT("F   飞行") : TEXT("氮气已满");
+        if (!charging) return TEXT("前进充能");
+        if (drifting) return TEXT("漂移充能");
+        return clean >= SteadySeconds ? TEXT("平稳加成") : TEXT("行驶充能");
+    }
 };
 struct Stage
 {

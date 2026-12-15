@@ -596,12 +596,7 @@ void FDrive::draw()
     box(1136, 709, 243, 8, fade(ink, .8));
     box(1136, 709, 243 * Sat(s.n2 / 100), 8, aqua);
     label(FString::Printf(TEXT("N   氮气   %03d%%"), int(s.n2)), 1136, 730, 17, aqua);
-    label(s.n2 >= 99.99 && !car ? TEXT("F   飞行")
-          : s.clean >= 10       ? TEXT("完美充能")
-                                : FString::Printf(TEXT("平稳  %02d / 10"), int(s.clean)),
-          1378, 730, 16, paper, 1);
-    if (s.drifting)
-        label(TEXT("漂移充能"), 1377, 550, 22, acid, 1);
+    label(s.nitroHint(!car), 1378, 730, 16, s.nitroFull() ? acid : paper, 1);
 }
 
 void FDrive::touchHUD()
@@ -652,10 +647,10 @@ void FDrive::touchHUD()
     };
     pedal(Gas,TEXT("油门"),touch.gas||touch.boost,acid);
     pedal(Brake,TEXT("刹车"),touch.slow,paper);
-    pedal(Boost,TEXT("氮气"),touch.boost,aqua);
+    pedal(Boost,TEXT("氮气"),s.boost,aqua);
     if(!car)
     {
-        pedal(Special,TEXT("飞行"),s.flight>0,s.n2>=99.99||s.flight>0?aqua:mute);
+        pedal(Special,TEXT("飞行"),s.flight>0,s.nitroFull()?acid:s.flight>0?aqua:mute);
         pedal(Drift,TEXT("手刹"),touch.drift,paper);
     }
     else pedal(Special,TEXT("手刹"),touch.drift,paper);
@@ -678,8 +673,8 @@ void FDrive::touchHUD()
     box(811, 669, 40, 38, acid);
     label(s.gear ? FString::FromInt(s.gear) : TEXT("R"), 831, 674, 24, ink, .5, true);
     box(586, 725, 268, 9, fade(paper, .24));
-    box(586, 725, 268 * Sat(s.n2 / 100), 9, aqua);
-    label(FString::Printf(TEXT("N2   %d%%"), int(s.n2)), 586, 746, 20, aqua, 0, true);
-    label(s.drifting ? TEXT("漂移充能") : s.n2 >= 99.99 ? TEXT("氮气已满") :
-          s.clean >= 10 ? TEXT("完美充能") : FString::Printf(TEXT("平稳  %02d / 10"), int(s.clean)), 854, 746, 18, paper, 1);
+    const Col nitroColor = s.nitroFull() ? acid : aqua;
+    box(586, 725, 268 * Sat(s.n2 / 100), 9, nitroColor);
+    label(FString::Printf(TEXT("N2   %d%%"), int(s.n2)), 586, 746, 20, nitroColor, 0, true);
+    label(s.nitroHint(false), 854, 746, 18, s.nitroFull() ? acid : paper, 1);
 }

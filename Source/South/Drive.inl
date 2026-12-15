@@ -232,7 +232,7 @@ void FDrive::reset()
     s.pos = p;
     s.yaw = s.course = camYaw = y;
     s.steer = s.slide = 0;
-    s.drifting = s.boost = false;
+    s.drifting = s.boost = s.charging = s.waitForBoostRelease = false;
     s.speed = s.flight = s.air = s.clean = s.skill = s.chain = 0;
     s.gear = 1;
     history.Empty();
@@ -695,7 +695,7 @@ void FDrive::inputs(double dt)
         look = (down(EKeys::Right) - down(EKeys::Left)) * PI * .5;
     if (press(EKeys::F) || (press(EKeys::Gamepad_RightThumbstick) && clutch))
     {
-        if (car == 0 && s.n2 >= 99.99 && !rewinding)
+        if (car == 0 && s.nitroFull() && !rewinding)
         {
             s.n2 = 0;
             s.variant = random.RandRange(1, 2);
@@ -726,11 +726,20 @@ void FDrive::physics(double dt)
     s.course = Turn(s.yaw - FMath::Clamp(diff * exp(-dt * Mix(10.8, 1.31, s.slide) * grip), -.96, .96));
     s.drifting = !flying && speed > 6 && abs(diff) > (s.drifting ? .105 : .153) && s.slide > .22;
     bool was = s.boost;
-    s.boost = !flying && s.n2 > .03 && nos && s.speed >= 0;
+    // A held button must not burn each new fraction of nitro as it refills.
+    if (!nos)
+        s.waitForBoostRelease = false;
+    else if (s.n2 <= 0)
+        s.waitForBoostRelease = true;
+    s.boost = !flying && nos && !s.waitForBoostRelease && s.speed >= 0;
     if (s.boost && !was)
         whoosh = 1;
     if (s.boost)
+    {
         s.n2 = FMath::Max(0., s.n2 - dt * 24.);
+        if (s.n2 == 0)
+            s.waitForBoostRelease = true;
+    }
     bool reverse = trans ? s.gear == 0 : (s.speed < -.12 || (s.speed < .1 && brake > .2 && !throttle));
     if (!trans)
     {
@@ -819,19 +828,21 @@ void FDrive::physics(double dt)
         s.skill += pts;
         s.chain = FMath::Min(4., s.chain + dt * .38);
         chainTime = 2.35;
-        if (!s.boost)
-            s.n2 += dt * (21 + abs(diff) * 34);
-        s.clean = 0;
     }
-    else if (!flying && speed > 4 && off < .55 && hit <= 0 && s.speed > 0 && !hand)
+    // Charge from forward motion immediately. Steady driving earns a bonus
+    // instead of gating the entire gauge on one uninterrupted straight.
+    s.charging = !flying && !s.boost && hit <= 0 && s.speed >= 8. / 3.6 && p != old;
+    const bool steady = s.charging && !s.drifting && off < .55 && !hand;
+    s.clean = steady ? FMath::Min(RunState::SteadySeconds, s.clean + dt) : 0.;
+    if (s.charging)
     {
-        s.clean += dt;
-        if (s.clean >= 10 && !s.boost)
-            s.n2 += dt * 8.6;
+        double rate = off < .55 ? 15. : 10.;
+        if (s.drifting)
+            rate = 32. + FMath::Min(16., abs(diff) * 24.);
+        else if (s.clean >= RunState::SteadySeconds)
+            rate = 20.;
+        s.n2 = FMath::Min(100., s.n2 + dt * rate);
     }
-    else
-        s.clean = 0;
-    s.n2 = FMath::Clamp(s.n2, 0., 100.);
     if (chainTime <= 0 && s.skill > 1)
     {
         int gain = int(s.skill * (1 + s.chain));

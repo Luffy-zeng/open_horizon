@@ -18,7 +18,7 @@ def execute(cmd):
  return msg
 def check(arch,abi):
  apk=Path('QA/Signed/Horizon-'+arch+'.apk') if release else Path('Binaries/Android/South-'+arch+'.apk')
- target=Path('Android/Horizon.apk') if arch=='arm64' else Path('QA/Horizon-1.3.1-x64.apk')
+ target=Path('Android/Horizon.apk') if arch=='arm64' else Path('QA/Horizon-1.3.2-x64.apk')
  print('Checking',apk)
  sig=execute(['java','-jar',build/'lib/apksigner.jar','verify','--verbose','--print-certs',apk])
  if release:
@@ -38,7 +38,7 @@ def check(arch,abi):
  print('16 KiB zipalign PASS')
  data=execute([build/'aapt.exe','dump','badging',apk])
  assert "application-label:'Horizon'" in data
- assert "versionCode='14'" in data and "versionName='1.3.1'" in data
+ assert "versionCode='15'" in data and "versionName='1.3.2'" in data
  package='cn.southcircuit.horizon' if release else 'cn.southcircuit.campus'
  assert f"package: name='{package}'" in data and "targetSdkVersion:'36'" in data
  assert "sdkVersion:'28'" in data and f"native-code: '{abi}'" in data
