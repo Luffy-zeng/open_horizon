@@ -1,0 +1,17 @@
+cutout1600 (1600, 720) ('1464', '720', '0', '0', '0.88889', '92.00', '0.00')
+Android frame 136 0 1600 720
+QA\phone-cutout1600-garage.png
+QA\phone-cutout1600-free.png
+QA\phone-cutout1600-map.png
+QA\phone-cutout1600-pause.png
+panel 455 616 hud 255.4 691.9 screen 0 delta 1.1
+panel 256 275 hud 31.5 309.4 screen 1 delta 0.4
+panel 1206 183 hud 1099.1 205.9 screen 2 delta 0.9
+panel 348 666 hud 135.0 748.1 screen 2 delta 0.9
+panel 1270 179 hud 1171.1 201.4 screen 1 delta 1.7
+panel 859 204 hud 709.9 229.5 screen 3 delta 0.5
+panel 1270 254 hud 1171.1 285.8 screen 1 delta 1.7
+panel 368 655 hud 157.5 735.8 screen 4 delta 1.2
+panel 1491 179 hud 1419.8 201.4 screen 1 delta 1.0
+PASS 9 taps. Max axis error in 1440x810 layout units 1.7
+RESULT 0

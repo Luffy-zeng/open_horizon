@@ -1,0 +1,16 @@
+cutout2800 (2800, 1260) ('2800', '1256', '0', '0', '1.55062', '283.56', '0.00')
+QA\phone-cutout2800-garage.png
+QA\phone-cutout2800-free.png
+QA\phone-cutout2800-map.png
+QA\phone-cutout2800-pause.png
+panel 677 1078 hud 253.7 694.6 screen 0 delta 1.6
+panel 230 481 hud -34.5 310.2 screen 1 delta 2.2
+panel 1991 320 hud 1100.5 206.4 screen 2 delta 0.5
+panel 490 1165 hud 133.1 750.7 screen 2 delta 1.9
+panel 2203 313 hud 1237.2 201.9 screen 1 delta 0.9
+panel 1384 358 hud 709.7 230.9 screen 3 delta 0.9
+panel 2203 445 hud 1237.2 287.0 screen 1 delta 1.0
+panel 526 1146 hud 156.4 738.4 screen 4 delta 1.6
+panel 2589 313 hud 1486.1 201.9 screen 1 delta 1.8
+PASS 9 taps. Max axis error in 1440x810 layout units 2.2
+RESULT 0

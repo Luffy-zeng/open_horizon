@@ -1,0 +1,19 @@
+Game assets PASS d09d64624c48e87ca120642c2e0a24390c238e8e37a06d46a116ce3664b3f119
+Checking Binaries\Android\South-arm64.apk
+['Picked up JAVA_TOOL_OPTIONS: -Xmx512m -XX:+UseSerialGC', 'Verifies', 'Verified using v1 scheme (JAR signing): false', 'Verified using v2 scheme (APK Signature Scheme v2): true', 'Verified using v3 scheme (APK Signature Scheme v3): false']
+Same signing certificate as v1.2 PASS
+16 KiB zipalign PASS
+["package: name='cn.southcircuit.campus' versionCode='13' versionName='1.3' platformBuildVersionName='16' platformBuildVersionCode='36' compileSdkVersion='36' compileSdkVersionCodename='16'", "sdkVersion:'28'", "targetSdkVersion:'36'", "application-label:'Horizon'", "native-code: 'arm64-v8a'"]
+Engine ['lib/arm64-v8a/libUnreal.so']
+Embedded game data PASS
+SHA256 4c93bfeff01369e507dd2f40e9dd68bb1860efabde61ba10f3d3626250915fff 1105639466
+Verified Android\Horizon.apk
+Checking Binaries\Android\South-x64.apk
+['Picked up JAVA_TOOL_OPTIONS: -Xmx512m -XX:+UseSerialGC', 'Verifies', 'Verified using v1 scheme (JAR signing): false', 'Verified using v2 scheme (APK Signature Scheme v2): true', 'Verified using v3 scheme (APK Signature Scheme v3): false']
+16 KiB zipalign PASS
+["package: name='cn.southcircuit.campus' versionCode='13' versionName='1.3' platformBuildVersionName='16' platformBuildVersionCode='36' compileSdkVersion='36' compileSdkVersionCodename='16'", "sdkVersion:'28'", "targetSdkVersion:'36'", "application-label:'Horizon'", "native-code: 'x86_64'"]
+Engine ['lib/x86_64/libUnreal.so']
+Embedded game data PASS
+SHA256 a869a4ce4829b5f1a4e1189e8396483519e6eaa5625bc9b50af12bfa780aa8a1 1115612669
+Verified QA\模拟测试-v13-x64.apk
+RESULT 0

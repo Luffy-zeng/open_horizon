@@ -1,0 +1,9 @@
+Starting hdrive
+QA\phone-hdrive-start.png
+QA\phone-hdrive-drive.png
+frames 233 duration 12.03 fps 19.4 median_ms 49.6 p95_ms 84.27
+QA\phone-hdrive-late.png
+QA\phone-hdrive-finish.png
+  1321785            TOTAL RSS:  1118628       TOTAL SWAP PSS:   241223
+ 
+RESULT 0

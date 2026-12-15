@@ -1,0 +1,14 @@
+Performing Incremental Install
+
+Performing Streamed Install
+
+Success
+size 2800 1260 PASS wheel gesture
+trace
+101
+Display: PAD 0 0 v=2522.0,1006.0 hud=1443.6,648.8 screen=1
+Display: PAD 1 0 v=191.0,1020.0 hud=-59.7,657.8 screen=1
+Display: PAD 1 5 v=333.0,1139.0 hud=31.9,734.5 screen=1
+Display: PAD 0 5 v=2522.0,1006.0 hud=1443.6,648.8 screen=1
+angle -63.47 65.17 steer -0.558 0.576 gas 1.0
+PASS simultaneous gas, both turns, angle wrap, release

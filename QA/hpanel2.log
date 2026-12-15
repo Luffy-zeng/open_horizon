@@ -1,0 +1,26 @@
+check2800 (2800, 1260) ('2800', '1256', '0', '0', '1.55062', '283.56', '0.00')
+QA\phone-check2800-garage.png
+QA\phone-check2800-wide.png
+QA\phone-check2800-bronze.png
+QA\phone-check2800-flags.png
+QA\phone-check2800-lawn.png
+QA\phone-check2800-free.png
+QA\phone-check2800-map.png
+QA\phone-check2800-pause.png
+panel 2193 1017 hud 1230.8 655.2 screen 0 delta 1.2
+panel 680 124 hud 255.7 80.0 screen 4 delta 1.3
+panel 884 124 hud 387.2 80.0 screen 4 delta 0.8
+panel 2224 1146 hud 1250.8 738.4 screen 4 delta 1.4
+panel 2203 313 hud 1237.2 201.9 screen 1 delta 0.9
+panel 1384 521 hud 709.7 336.0 screen 3 delta 1.0
+panel 677 1078 hud 253.7 694.6 screen 0 delta 1.6
+panel 230 481 hud -34.5 310.2 screen 1 delta 2.2
+panel 1991 320 hud 1100.5 206.4 screen 2 delta 0.5
+panel 490 1165 hud 133.1 750.7 screen 2 delta 1.9
+panel 2203 313 hud 1237.2 201.9 screen 1 delta 0.9
+panel 1384 358 hud 709.7 230.9 screen 3 delta 0.9
+panel 2203 445 hud 1237.2 287.0 screen 1 delta 1.0
+panel 526 1146 hud 156.4 738.4 screen 4 delta 1.6
+panel 2589 313 hud 1486.1 201.9 screen 1 delta 1.8
+PASS 15 taps. Max axis error in 1440x810 layout units 2.2
+RESULT 0

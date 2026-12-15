@@ -1,0 +1,10 @@
+BasedOnStyle: Microsoft
+IndentWidth: 4
+ColumnLimit: 120
+AllowShortFunctionsOnASingleLine: InlineOnly
+SortIncludes: Never
+AllowShortIfStatementsOnASingleLine: Never
+SpaceBeforeParens: ControlStatements
+StatementMacros: [GENERATED_BODY, UCLASS, UPROPERTY]
+PointerAlignment: Left
+

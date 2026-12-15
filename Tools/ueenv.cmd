@@ -1,0 +1,10 @@
+@echo off
+set "ANDROID_HOME=H:\UE\Android\SDK"
+set "ANDROID_SDK_ROOT=%ANDROID_HOME%"
+set "NDKROOT=%ANDROID_HOME%\ndk\27.2.12479018"
+set "NDK_ROOT=%NDKROOT%"
+set "JAVA_HOME=H:\UE\Android\JDK"
+set "GRADLE_USER_HOME=H:\UE\Android\Gradle"
+set "PATH=%JAVA_HOME%\bin;%ANDROID_HOME%\platform-tools;%ANDROID_HOME%\cmdline-tools\latest\bin;%PATH%"
+set "NO_PROXY=localhost,127.0.0.1,[::1],::1"
+set "DOTNET_SYSTEM_NET_HTTP_USEPROXY=false"

@@ -1,0 +1,22 @@
+check1920 (1920, 1080) ('1920', '1080', '0', '0', '1.33333', '0.00', '0.00')
+QA\phone-check1920-cal.png
+QA\phone-check1920-saved.png
+QA\phone-check1920-free.png
+QA\phone-check1920-map.png
+QA\phone-check1920-pause.png
+panel 567 1007 hud 425.2 754.5 screen 0 delta 0.5
+panel 147 127 hud 110.2 95.2 screen 0 delta 0.2
+panel 1773 127 hud 1329.0 95.2 screen 0 delta 1.0
+panel 1773 953 hud 1329.0 714.0 screen 0 delta 1.0
+panel 147 953 hud 110.2 714.0 screen 0 delta 1.0
+panel 340 924 hud 254.9 693.2 screen 0 delta 0.2
+panel 152 412 hud 113.8 309.2 screen 1 delta 0.2
+panel 1467 275 hud 1100.3 206.2 screen 2 delta 0.3
+panel 180 999 hud 134.8 749.6 screen 2 delta 0.6
+panel 1453 268 hud 1089.8 201.0 screen 1 delta 0.2
+panel 947 307 hud 710.6 230.3 screen 3 delta 0.6
+panel 1453 381 hud 1089.8 285.9 screen 1 delta 0.2
+panel 211 983 hud 158.0 737.5 screen 4 delta 0.5
+panel 1784 268 hud 1338.3 201.0 screen 1 delta 0.3
+PASS 14 taps. Max axis error in 1440x810 layout units 1.0
+RESULT 0

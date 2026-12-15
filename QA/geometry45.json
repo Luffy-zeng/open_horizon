@@ -1,0 +1,58 @@
+{
+  "version": {
+    "source": "SYSU_South_v45.blend",
+    "commit": "930ad4a9f6a3547b90649f636bbcbf909ff6835b",
+    "blob": "78c6c4ef1eb27975c493d8f25536c1ec18dac3a6",
+    "collections": {
+      "01 Surface": 5,
+      "02 Grounds": 33,
+      "04 Heritage": 164,
+      "04C 园东路 · 东门": 5,
+      "04D 逸仙路西端 · 博物馆庭院": 4,
+      "04E 陈嘉庚纪念堂与曾宪梓堂南北院": 27,
+      "04F 乙丑进士牌坊 · 石雕与林径": 16,
+      "04G 南草坪 · 牌坊树径与花灯": 54,
+      "04G 图书馆、善衡堂与梁銶琚堂": 32,
+      "04H 怀士堂后厅 • 南坪": 5,
+      "04H 牌坊至博物馆 · 西轴实景复核": 8,
+      "04J 惺亭 • 绿琉璃南门": 7,
+      "04K 逸仙路 · 南岔与校训花带": 14,
+      "04K 马丁堂 · 红砖钢窗与南庭": 5,
+      "04L 黑石屋 · 赤砖与榕庭": 14,
+      "04M 北门 · 珠江至北广场": 558,
+      "04N 模范村十四号 · 双联住宅": 49,
+      "04P 八角亭与南门街道": 11,
+      "04Q 馆门扇窗与南门砖作": 7,
+      "05 Neighbourhood": 187,
+      "05B 西区 · 园西湖与蒲园": 1272,
+      "06 Skyline": 925,
+      "07 Canopy": 8054,
+      "07B 古树细枝 · Cycles": 154,
+      "07R 逸仙路 · 榕荫与草带": 70,
+      "08 Undergrowth": 30005,
+      "09 Furniture": 1870,
+      "10 天光补光": 6,
+      "11 日光机位": 131,
+      "45   •   孙中山铜像与南草坪双旗": 63
+    }
+  },
+  "stats": {
+    "base": 4368071,
+    "verts": 95567692,
+    "detail": 39440774,
+    "V45": 1827772
+  },
+  "pages": 19069,
+  "hashes": {
+    "Content/Drive/Relief45.idx": "c17437f975141a37321ad9ba6d8127e8dceece79f10bb36a79c7dd0f18e7eb85",
+    "QA/Land45/Relief45.bin": "5ce2c0cdd1911d2f161b7cc383fa8e30605f3075152506495fab5fcc595d766c",
+    "Content/Pocket/South.bin": "489bd26ed6423d570b4a6d2c650bee6c92f27a3e32ce05014dce5ec4e276411d",
+    "Content/Pocket/World.idx": "63827ee18c171c0cb0d6b1c38dc6c1ba832cc1988fa697887fedf23132b6712f",
+    "Content/Drive/Track.bin": "5b195d1a7bbb41fbf088973e65ba8317c174697e4478abc55267a9582870e5d9",
+    "Content/Drive/Type.bin": "72e9ad13955c9b462d74ea69758366383040825d1f9d6dca98e49a635562a1c8"
+  },
+  "flags": {
+    "58": 32000,
+    "59": 32000
+  }
+}

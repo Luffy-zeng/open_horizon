@@ -1,0 +1,15 @@
+Performing Incremental Install
+
+Performing Streamed Install
+
+Success
+Android frame 136 0 1600 720
+size 1600 720 PASS wheel gesture
+trace
+110
+Display: PAD 0 0 v=1318.0,574.0 hud=1379.2,645.8 screen=1
+Display: PAD 1 0 v=95.0,582.0 hud=3.4,654.8 screen=1
+Display: PAD 1 5 v=177.0,651.0 hud=95.6,732.4 screen=1
+Display: PAD 0 5 v=1318.0,574.0 hud=1379.2,645.8 screen=1
+angle -65.23 64.45 steer -0.576 0.568 gas 1.0
+PASS simultaneous gas, both turns, angle wrap, release
