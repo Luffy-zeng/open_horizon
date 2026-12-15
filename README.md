@@ -1,12 +1,18 @@
 # Horizon
 
+## [⬇ 安卓手机下载 Horizon.apk](https://github.com/luffyzfy/open_horizon/releases/download/v1.3.0/Horizon.apk)
+
+**1.3 版 · 1.11 GB · ARM64 · Android 9 及以上**
+
+点击上面的链接直接下载安装包。下载完成后在手机的「下载」文件夹打开 `Horizon.apk`。地图和音乐已内置，无需另装数据包。
+
+[下载完整 UE 工程（ZIP，1.25 GB）](https://github.com/luffyzfy/open_horizon/releases/download/v1.3.0/Horizon-1.3-UE.zip) · [SHA-256 校验清单](https://github.com/luffyzfy/open_horizon/releases/download/v1.3.0/SHA256SUMS.txt) · [版本说明](https://github.com/luffyzfy/open_horizon/releases/tag/v1.3.0)
+
+## 驾驶与操控
+
 在中山大学南校园开车。车库可选宝马 M4 GT4 EVO 或 Roadster，进入校园后可以自由驾驶，也能从地图选择八条路线。车库右下角的「南草坪 / V45」可查看铜像和双旗，再直接驶入附近的林荫道。
 
 ![南草坪旁的林荫道](Android/Horizon实测/05-林荫道.png)
-
-## 安装安卓版
-
-到本仓库 **Releases → v1.3.0** 下载 `Horizon.apk`，用安卓手机的文件管理器打开。游戏数据已内置。开发测试包支持 Android 9 及以上的 ARM64 设备，应用标识为 `cn.southcircuit.campus`。文件的 SHA-256 见 Release 的 `SHA256SUMS.txt`。
 
 左手沿方向盘外圈转动，或按住轮心左右平推。右手控制油门和刹车。默认高清，暂停菜单可以切换画质。遇到触点偏移时，车库左下角提供四点校准。
 
@@ -14,9 +20,9 @@
 
 ## 打开完整 UE 工程
 
-在同一条 Release 下载 `Horizon-1.3-UE.zip` 并解压。进入 `Horizon` 目录，使用 UE 5.9 打开 `South.uproject`。按提示编译 C++ 模块后点击播放。项目从引擎 Entry 关卡启动，校园和车辆在运行时装载。完整包已经包含 130 个资源文件，无需重新导出地图或车辆。
+下载 [Horizon-1.3-UE.zip](https://github.com/luffyzfy/open_horizon/releases/download/v1.3.0/Horizon-1.3-UE.zip) 并解压。进入 `Horizon` 目录，使用 UE 5.9 打开 `South.uproject`。按提示编译 C++ 模块后点击播放。项目从引擎 Entry 关卡启动，校园和车辆在运行时装载。完整包已经包含 130 个资源文件，无需重新导出地图或车辆。
 
-若使用 Git 克隆，仓库里包含源码、配置、材质、测试和资源清单。大型几何与音频在同版本的完整工程包内。安装 Python 3.11 以上版本，在仓库根目录运行下列命令即可补齐资源。使用 `--download` 时需先登录有仓库访问权限的 GitHub CLI。
+应用标识为 `cn.southcircuit.campus`。若使用 Git 克隆，仓库里包含源码、配置、材质、测试和资源清单。大型几何与音频在同版本的完整工程包内。安装 Python 3.11 以上版本，在仓库根目录运行下列命令即可补齐资源。使用 `--download` 时需先登录有仓库访问权限的 GitHub CLI。
 
 ```powershell
 python Tools/project_content.py --download
