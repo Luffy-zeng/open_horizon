@@ -1,12 +1,14 @@
 # Horizon
 
-## [⬇ 安卓手机下载 Horizon.apk](https://github.com/luffyzfy/open_horizon/releases/download/v1.3.0/Horizon.apk)
+## [⬇ 安卓手机下载 Horizon.apk](https://github.com/luffyzfy/open_horizon/releases/download/v1.3.1/Horizon.apk)
 
-**1.3 版 · 1.11 GB · ARM64 · Android 9 及以上**
+**1.3.1 发布签名版 · 992 MB · ARM64 · Android 9 及以上**
 
-点击上面的链接直接下载安装包。下载完成后在手机的「下载」文件夹打开 `Horizon.apk`。地图和音乐已内置，无需另装数据包。
+点击上面的链接直接下载安装包。下载完成后在手机的「下载」文件夹打开 `Horizon.apk`。请确认安装界面显示 **1.3.1**。地图和音乐已内置，无需另装数据包或证书。
 
-[下载完整 UE 工程（ZIP，1.25 GB）](https://github.com/luffyzfy/open_horizon/releases/download/v1.3.0/Horizon-1.3-UE.zip) · [SHA-256 校验清单](https://github.com/luffyzfy/open_horizon/releases/download/v1.3.0/SHA256SUMS.txt) · [版本说明](https://github.com/luffyzfy/open_horizon/releases/tag/v1.3.0)
+新版与 1.2、1.3 可以共存，存档独立。手机如果提示无法识别备案信息，请参阅[安装说明与证书核验](Android/游玩与实测.md#安装与证书)。
+
+[下载完整 UE 工程（ZIP，1.25 GB）](https://github.com/luffyzfy/open_horizon/releases/download/v1.3.1/Horizon-1.3.1-UE.zip) · [SHA-256 校验清单](https://github.com/luffyzfy/open_horizon/releases/download/v1.3.1/SHA256SUMS.txt) · [版本说明](https://github.com/luffyzfy/open_horizon/releases/tag/v1.3.1)
 
 ## 驾驶与操控
 
@@ -20,9 +22,9 @@
 
 ## 打开完整 UE 工程
 
-下载 [Horizon-1.3-UE.zip](https://github.com/luffyzfy/open_horizon/releases/download/v1.3.0/Horizon-1.3-UE.zip) 并解压。进入 `Horizon` 目录，使用 UE 5.9 打开 `South.uproject`。按提示编译 C++ 模块后点击播放。项目从引擎 Entry 关卡启动，校园和车辆在运行时装载。完整包已经包含 130 个资源文件，无需重新导出地图或车辆。
+下载 [Horizon-1.3.1-UE.zip](https://github.com/luffyzfy/open_horizon/releases/download/v1.3.1/Horizon-1.3.1-UE.zip) 并解压。进入 `Horizon` 目录，使用 UE 5.9 打开 `South.uproject`。按提示编译 C++ 模块后点击播放。项目从引擎 Entry 关卡启动，校园和车辆在运行时装载。完整包已经包含 130 个资源文件，无需重新导出地图或车辆。
 
-应用标识为 `cn.southcircuit.campus`。若使用 Git 克隆，仓库里包含源码、配置、材质、测试和资源清单。大型几何与音频在同版本的完整工程包内。安装 Python 3.11 以上版本，在仓库根目录运行下列命令即可补齐资源。使用 `--download` 时需先登录有仓库访问权限的 GitHub CLI。
+发布版应用标识为 `cn.southcircuit.horizon`。若使用 Git 克隆，仓库里包含源码、配置、材质、测试和资源清单。大型几何与音频在同版本的完整工程包内。安装 Python 3.11 以上版本，在仓库根目录运行下列命令即可补齐资源。使用 `--download` 时需先登录有仓库访问权限的 GitHub CLI。
 
 ```powershell
 python Tools/project_content.py --download
@@ -31,7 +33,7 @@ python Tools/project_content.py --download
 已有完整工程包时，可以指定本地文件。无参数执行只校验，不下载。
 
 ```powershell
-python Tools/project_content.py --archive ..\Horizon-1.3-UE.zip
+python Tools/project_content.py --archive ..\Horizon-1.3.1-UE.zip
 python Tools/project_content.py
 ```
 
@@ -44,7 +46,7 @@ $UE = 'H:\UE\UE_5.9'
 & "$UE\Engine\Build\BatchFiles\RunUAT.bat" BuildCookRun "-project=$PWD\South.uproject" -platform=Android -cookflavor=ASTC -clientconfig=Development -build -cook -stage -pak -compressed -skipiostore -package -archive "-archivedirectory=$PWD\Saved\Mobile" -unattended -nop4 -utf8output
 ```
 
-手机包取 `Binaries/Android/South-arm64.apk`。模拟器使用 x64 版本。仓库不含开发签名密钥。不同电脑自行打包时，签名可能与 Release 版本不同。
+上述命令生成调试包 `Binaries/Android/South-arm64.apk`，包名为 `cn.southcircuit.campus`。模拟器使用 x64 版本。发布包使用独立证书和 Shipping 配置，详见[构建签名版](Android/UE安卓环境.md#构建签名版)。仓库仅保存[公开证书](Android/Horizon-release.cer)，私钥留在发布机。
 
 ### 工程内容
 

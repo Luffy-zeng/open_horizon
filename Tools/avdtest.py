@@ -3,7 +3,7 @@ from pathlib import Path
 import subprocess, sys,time,os
 adb=Path('H:/UE/Android/SDK/platform-tools/adb.exe')
 device='emulator-5584'
-app='cn.southcircuit.campus'
+app='cn.southcircuit.horizon' if os.environ.get('HORIZON_RELEASE')=='1' else 'cn.southcircuit.campus'
 def call(*args,timeout=100):
  return subprocess.check_output([str(adb),'-s',device,*map(str,args)],timeout=timeout)
 def run(*args,timeout=100):
@@ -37,11 +37,9 @@ def test():
  assert 'Campus' in run('emu','avd','name').splitlines()
  for a in sys.argv[1:]:
   if a=='install':
-   files=list(Path('Binaries/Android').glob('South*ASTC*x64*.apk'))+list(Path('Binaries/Android').glob('South*x64*.apk'))
-   if not files:files=list(Path('Binaries/Android').glob('South*.apk'))
-   target=max(files,key=lambda p:p.stat().st_mtime)
+   target=Path('QA/Signed/Horizon-x64.apk' if app.endswith('.horizon') else 'Binaries/Android/South-x64.apk')
    print(target,target.stat().st_size)
-   print(run('install','-r',target,timeout=240))
+   print(run('install','--no-incremental','-r',target,timeout=240))
   elif a=='open':launch()
   elif a.startswith('start:'):launch(a[6:])
   elif a=='log':logs()

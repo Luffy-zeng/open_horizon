@@ -1,6 +1,12 @@
 """Verify package signatures, 16 KiB alignment, native libraries and cooked content."""
 from pathlib import Path
 import hashlib, os,sys,subprocess,zipfile,tempfile,shutil
+if not __debug__:
+ raise SystemExit("Run without -O. Checks must be enabled.")
+release='--release' in sys.argv
+if '--publish' in sys.argv and not release:
+ raise SystemExit('Use --release --publish for distribution. Debug builds cannot replace Horizon.apk.')
+Path('QA').mkdir(exist_ok=True)
 build=Path(os.environ['ANDROID_HOME'])/'build-tools/36.0.0'
 engine=Path('H:/UE/UE_5.9/Engine')
 pak='South/Content/Paks/South-Android_ASTC.pak'
@@ -11,25 +17,41 @@ def execute(cmd):
  if p.returncode: raise RuntimeError(msg[-1400:])
  return msg
 def check(arch,abi):
- apk=Path('Binaries/Android/South-'+arch+'.apk')
- target=Path('Android/Horizon.apk') if arch=='arm64' else Path('QA/模拟测试-v13-x64.apk')
+ apk=Path('QA/Signed/Horizon-'+arch+'.apk') if release else Path('Binaries/Android/South-'+arch+'.apk')
+ target=Path('Android/Horizon.apk') if arch=='arm64' else Path('QA/Horizon-1.3.1-x64.apk')
  print('Checking',apk)
  sig=execute(['java','-jar',build/'lib/apksigner.jar','verify','--verbose','--print-certs',apk])
- print(sig.splitlines()[:5])
- if arch=='arm64' and Path('Android/horizonsysu.apk').exists():
-  old=execute(['java','-jar',build/'lib/apksigner.jar','verify','--print-certs','Android/horizonsysu.apk'])
-  cert=lambda s:next(v for v in s.splitlines() if 'certificate SHA-256 digest:' in v)
-  assert cert(old)==cert(sig)
-  print('Same signing certificate as v1.2 PASS')
+ if release:
+  expected=hashlib.sha256(Path('Android/Horizon-release.cer').read_bytes()).hexdigest()
+  all_schemes=execute(['java','-jar',build/'lib/apksigner.jar','verify','--min-sdk-version','23','--verbose','--print-certs',apk])
+  for results in (sig,all_schemes):
+   assert 'Number of signers: 1' in results.splitlines()
+   assert 'Signer #1 certificate SHA-256 digest: '+expected in results.splitlines()
+  print('Publisher certificate SHA-256',expected)
+  for scheme in (1,2,3):
+   line=next(s for s in all_schemes.splitlines() if s.startswith(f'Verified using v{scheme} scheme '))
+   assert line.endswith(': true'),line
+   print(line)
+ else:
+  print(sig.splitlines()[:5])
  execute([build/'zipalign.exe','-c','-P','16','4',apk])
  print('16 KiB zipalign PASS')
  data=execute([build/'aapt.exe','dump','badging',apk])
  assert "application-label:'Horizon'" in data
- assert "versionCode='13'" in data and "versionName='1.3'" in data
- assert "package: name='cn.southcircuit.campus'" in data and "targetSdkVersion:'36'" in data
+ assert "versionCode='14'" in data and "versionName='1.3.1'" in data
+ package='cn.southcircuit.horizon' if release else 'cn.southcircuit.campus'
+ assert f"package: name='{package}'" in data and "targetSdkVersion:'36'" in data
+ assert "sdkVersion:'28'" in data and f"native-code: '{abi}'" in data
+ if release:
+  assert 'application-debuggable' not in data and 'testOnly' not in data
+  print('Non-debuggable Shipping APK PASS')
  print([s for s in data.splitlines() if s.startswith(("package:","native-code","sdkVersion","targetSdkVersion","application-label:"))])
  with zipfile.ZipFile(apk) as z:
   assert not z.testzip()
+  assert len(z.namelist())==len(set(z.namelist()))
+  if release:
+   assert {'META-INF/HORIZON.SF','META-INF/HORIZON.RSA','META-INF/MANIFEST.MF'} <= set(z.namelist())
+   assert not any(p.lower().endswith(('.jks','.keystore','.p12','.pfx','.dpapi','.key')) for p in z.namelist())
   libs=[f for f in z.namelist() if f.endswith('/libUnreal.so') or f.endswith('/libUE4.so')]
   print('Engine',libs)
   assert 'lib/'+abi+'/libUnreal.so' in libs

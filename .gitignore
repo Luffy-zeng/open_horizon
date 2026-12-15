@@ -23,6 +23,11 @@ Content/Collections/
 *.jks
 *.pem
 *.p12
+*.pfx
+*.dpapi
+*.pkcs12
+*.storepass
+*.private
 *.key
 .env
 .env.*

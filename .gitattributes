@@ -10,4 +10,5 @@
 *.bin binary
 *.idx binary
 *.pcm binary
+*.cer binary
 *.mjs linguist-language=JavaScript

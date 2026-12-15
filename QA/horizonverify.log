@@ -1,19 +1,25 @@
-Game assets PASS d09d64624c48e87ca120642c2e0a24390c238e8e37a06d46a116ce3664b3f119
-Checking Binaries\Android\South-arm64.apk
-['Picked up JAVA_TOOL_OPTIONS: -Xmx512m -XX:+UseSerialGC', 'Verifies', 'Verified using v1 scheme (JAR signing): false', 'Verified using v2 scheme (APK Signature Scheme v2): true', 'Verified using v3 scheme (APK Signature Scheme v3): false']
-Same signing certificate as v1.2 PASS
+Game assets PASS 1d6c46bdeeabfdce945d20c3f66a9f4cc10028c4fbfdda039a07f67d4503cb4c
+Checking QA\Signed\Horizon-arm64.apk
+Publisher certificate SHA-256 4d867344eb577d8041254378cd677300dd74ec4e7ae2c2ab86572af51029b62f
+Verified using v1 scheme (JAR signing): true
+Verified using v2 scheme (APK Signature Scheme v2): true
+Verified using v3 scheme (APK Signature Scheme v3): true
 16 KiB zipalign PASS
-["package: name='cn.southcircuit.campus' versionCode='13' versionName='1.3' platformBuildVersionName='16' platformBuildVersionCode='36' compileSdkVersion='36' compileSdkVersionCodename='16'", "sdkVersion:'28'", "targetSdkVersion:'36'", "application-label:'Horizon'", "native-code: 'arm64-v8a'"]
+Non-debuggable Shipping APK PASS
+["package: name='cn.southcircuit.horizon' versionCode='14' versionName='1.3.1' platformBuildVersionName='16' platformBuildVersionCode='36' compileSdkVersion='36' compileSdkVersionCodename='16'", "sdkVersion:'28'", "targetSdkVersion:'36'", "application-label:'Horizon'", "native-code: 'arm64-v8a'"]
 Engine ['lib/arm64-v8a/libUnreal.so']
 Embedded game data PASS
-SHA256 4c93bfeff01369e507dd2f40e9dd68bb1860efabde61ba10f3d3626250915fff 1105639466
+SHA256 5a6a6fc33d49bf820e8ff5b9ae9e537c1c0a8d4633a57db89f6a238f26df8daa 991991795
 Verified Android\Horizon.apk
-Checking Binaries\Android\South-x64.apk
-['Picked up JAVA_TOOL_OPTIONS: -Xmx512m -XX:+UseSerialGC', 'Verifies', 'Verified using v1 scheme (JAR signing): false', 'Verified using v2 scheme (APK Signature Scheme v2): true', 'Verified using v3 scheme (APK Signature Scheme v3): false']
+Checking QA\Signed\Horizon-x64.apk
+Publisher certificate SHA-256 4d867344eb577d8041254378cd677300dd74ec4e7ae2c2ab86572af51029b62f
+Verified using v1 scheme (JAR signing): true
+Verified using v2 scheme (APK Signature Scheme v2): true
+Verified using v3 scheme (APK Signature Scheme v3): true
 16 KiB zipalign PASS
-["package: name='cn.southcircuit.campus' versionCode='13' versionName='1.3' platformBuildVersionName='16' platformBuildVersionCode='36' compileSdkVersion='36' compileSdkVersionCodename='16'", "sdkVersion:'28'", "targetSdkVersion:'36'", "application-label:'Horizon'", "native-code: 'x86_64'"]
+Non-debuggable Shipping APK PASS
+["package: name='cn.southcircuit.horizon' versionCode='14' versionName='1.3.1' platformBuildVersionName='16' platformBuildVersionCode='36' compileSdkVersion='36' compileSdkVersionCodename='16'", "sdkVersion:'28'", "targetSdkVersion:'36'", "application-label:'Horizon'", "native-code: 'x86_64'"]
 Engine ['lib/x86_64/libUnreal.so']
 Embedded game data PASS
-SHA256 a869a4ce4829b5f1a4e1189e8396483519e6eaa5625bc9b50af12bfa780aa8a1 1115612669
-Verified QA\模拟测试-v13-x64.apk
-RESULT 0
+SHA256 98823cd3c950c5198a8b72f8222b3d1a5029baec0a4bf131b3e33f5f7b0a71d1 995440615
+Verified QA\Horizon-1.3.1-x64.apk

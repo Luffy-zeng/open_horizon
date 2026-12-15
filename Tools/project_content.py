@@ -5,8 +5,8 @@ from zipfile import ZipFile
 import argparse, hashlib, shutil, subprocess
 
 ROOT = Path(__file__).resolve().parents[1]
-TAG = 'v1.3.0'
-ARCHIVE = 'Horizon-1.3-UE.zip'
+TAG = 'v1.3.1'
+ARCHIVE = 'Horizon-1.3.1-UE.zip'
 
 def digest(path):
     with path.open('rb') as stream:

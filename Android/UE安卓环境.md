@@ -17,7 +17,7 @@
 
 双击项目根目录的「打开安卓工程.cmd」。脚本使用 H 盘的工具链和 Gradle 缓存。已打开的编辑器要重新启动才能读到新的环境变量。可在“项目设置 → 平台 → Android SDK”查看配置，路径为空时 UE 会查询环境变量。
 
-## 恢复 1.3 的校园数据
+## 恢复 1.3.1 的校园数据
 
 单独编译操控代码时无需重导地图。要从零更新地图，请从游戏根目录依次运行下列步骤，等上一步正常退出后再继续。原始版本为 `../map/Campus_Heritage` 的 `sysu-south-v0.45.0-preview`，提交 `930ad4a9f6a3547b90649f636bbcbf909ff6835b`。构建期间不要切换版本。
 
@@ -31,4 +31,13 @@
 - 在没有其他 UE 打包进程时运行 `Tools\androidcheck.cmd`。应看到 Android 的 Status=Valid。只看到 BUILD SUCCESSFUL 无法证明平台可用。
 - `Tools\mobile.cmd` 调用 UE BuildCookRun，生成 ARM64 与 x64 的 Android ASTC 测试包。工程使用开发签名，本地安装测试用。
 - 修改校园或车辆源二进制后，先运行 `Tools\pocket.cmd` 重新生成移动端资产。首次准备需要 Python 3.12、NumPy、Node 和 meshoptimizer 1.3.0，可用 `Tools/fetchmesh.py` 获取构建工具。几何优化器不随游戏运行。
-- 构建完成后，运行 `Tools\apkcheck.cmd` 校验签名、对齐、原生库与内置数据。加 `--publish` 会将新包覆盖到本地 Android 和 QA 目录，不上传到外部。查看 [Turnkey 校验日志](../QA/lastsdk.log) 和 [安卓游玩与实测](游玩与实测.md)。
+- 构建完成后，运行 `Tools\apkcheck.cmd` 校验签名、对齐、原生库与内置数据。默认检查开发包。查看 [Turnkey 校验日志](../QA/lastsdk.log) 和 [安卓游玩与实测](游玩与实测.md)。
+
+## 构建签名版
+
+1. 运行 `Tools\distribution.cmd`，使用 UE Shipping 和 Distribution 构建两种架构。需要 PATH 中有 Python 3.11 以上版本。脚本临时为 Gradle 创建一次性密钥，构建结束会删除密钥并恢复 AndroidEngine.ini。不要分发 Binaries 中的中间 APK。
+2. 使用 PowerShell 7，向当前进程提供外置 PKCS12 的 `HORIZON_SIGNING_PASSWORD`，运行 `Tools\sign_release.ps1 -Keystore <密钥库路径>`。签名脚本要求密钥保存在工程外。脚本会核对 APK 签名与 `Android/Horizon-release.cer`，输出到 `QA/Signed`。个人构建请使用自己的密钥和对应公开证书，另选包名以避免与已发布版本冲突。
+3. 运行 `Tools\apkcheck.cmd --release --publish`。校验通过后，脚本复制 ARM64 包到 `Android/Horizon.apk`，模拟器包到 QA 目录。该步骤只在本地操作。
+4. 用 Android SDK Build Tools 36 的 `apksigner verify --verbose --print-certs Android/Horizon.apk` 核对实际系统版本适用的签名。再加 `--min-sdk-version 23` 可以强制覆盖旧签名的校验路径。安装要求仍为 Android 9（API 28）。参阅 [Android 签名方案](https://source.android.com/docs/security/features/apksigning?hl=zh-cn)和 [apksigner 参数](https://developer.android.com/tools/apksigner?hl=zh-cn)。
+
+发布包名为 `cn.southcircuit.horizon`。后续版本应使用相同密钥并增加版本号。请保留密钥库的加密备份，并单独保管密码。
